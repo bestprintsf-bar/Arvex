@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arvex Tecnología y Computación | Santa Fe Capital</title>
+    <meta name="description" content="Soluciones integrales en informática, hardware, redes y soporte técnico en Santa Fe Capital.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- QRCode.js para generar el código QR dinámicamente -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        arvex: {
+                            dark: '#0f172a',
+                            navy: '#1e293b',
+                            primary: '#0284c7',
+                            accent: '#38bdf8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        /* Contenedor auto-ajustable 9:16 móvil */
+        .mobile-shell {
+            width: 100%;
+            min-height: 100dvh;
+            background-color: #f1f5f9;
+        }
+        @media (min-width: 480px) {
+            .mobile-shell {
+                max-width: 430px;
+                min-height: min(92dvh, 880px);
+                aspect-ratio: 9 / 16;
+                border-radius: 2.25rem;
+                box-shadow: 0 25px 60px -15px rgba(2, 132, 199, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            /* Scrollbar discreta dentro del marco 9:16 en escritorio */
+            .mobile-shell::-webkit-scrollbar {
+                width: 4px;
+            }
+            .mobile-shell::-webkit-scrollbar-thumb {
+                background: rgba(148, 163, 184, 0.4);
+                border-radius: 9999px;
+            }
+        }
+        /* Patrón sutil de circuitos para el encabezado */
+        .tech-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(#1e293b 1px, transparent 1px), radial-gradient(#0284c7 0.5px, #0f172a 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+        .animate-pulse-dot {
+            animation: pulse-dot 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-500 selection:text-white flex items-center justify-center sm:py-4">
+
+    <!-- Contenedor Principal estilo Micro-Landing de QR (Vista 9:16 auto-ajustable) -->
+    <div class="mobile-shell flex flex-col items-center pb-8 relative">
+        
+        <!-- HERO / ENCABEZADO -->
+        <header class="w-full tech-pattern text-white pt-8 pb-20 px-4 relative overflow-hidden shrink-0">
+            <!-- Resplandor decorativo -->
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="w-full mx-auto flex flex-col items-center text-center relative z-10">
+                <!-- Badge de Estado en Vivo -->
+                <div id="status-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-slate-800/90 border border-slate-700 text-slate-200 mb-4 shadow-sm">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot"></span>
+                    <span id="status-text">Verificando horario...</span>
+                </div>
+
+                <!-- Logo Oficial de Arvex Computación (con respaldo vectorial fiel en caso de que el archivo local no esté en la misma carpeta) -->
+                <div class="w-full max-w-[270px] bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-xl shadow-slate-950/40 border border-white/20 mb-3.5 flex items-center justify-center">
+                    <img id="arvex-logo-img" src="Arvex Logo HD.png" alt="Arvex Computación" class="w-full h-auto max-h-16 object-contain" onerror="this.style.display='none'; document.getElementById('arvex-logo-svg-fallback').classList.remove('hidden');">
+                    <!-- Respaldo SVG fiel del isotipo rojo + tipografía Arvex Computación -->
+                    <svg id="arvex-logo-svg-fallback" class="hidden w-full h-auto max-h-16" viewBox="0 0 640 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arvex Computación">
+                        <defs>
+                            <radialGradient id="arvex-sphere" cx="38%" cy="32%" r="68%">
+                                <stop offset="0%" stop-color="#f87171"/>
+                                <stop offset="48%" stop-color="#dc2626"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </radialGradient>
+                            <linearGradient id="arvex-gloss" x1="0%" y1="0%" x2="75%" y2="85%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                            </linearGradient>
+                            <clipPath id="sphere-clip">
+                                <circle cx="82" cy="82" r="76"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Esfera roja con destello cruzado -->
+                        <g clip-path="url(#sphere-clip)">
+                            <circle cx="82" cy="82" r="76" fill="url(#arvex-sphere)"/>
+                            <ellipse cx="64" cy="44" rx="68" ry="46" fill="url(#arvex-gloss)"/>
+                            <!-- Destello blanco asimétrico -->
+                            <path d="M112 4 L123 64 L162 72 L123 80 L114 162 L103 80 L4 72 L103 64 Z" fill="#ffffff"/>
+                        </g>
+                        <!-- Tipografía Arvex -->
+                        <text x="178" y="106" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="112" letter-spacing="-3">Arvex</text>
+                        <!-- Subtexto Computación -->
+                        <text x="342" y="148" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="38" letter-spacing="-0.5">Computación</text>
+                    </svg>
+                </div>
+
+                <p id="display-tagline" class="text-xs sm:text-sm text-sky-200/90 max-w-xs font-medium leading-snug">
+                    Soluciones Informáticas, Hardware y Servicio Técnico
+                </p>
+                <a id="header-address-link" href="https://www.google.com/maps/search/?api=1&query=Primera+Junta+2752+Santa+Fe+Capital+Argentina" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 hover:text-white mt-2 bg-slate-800/70 px-3 py-1 rounded-full border border-slate-700/80 transition-colors">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                    <span id="display-address">Primera Junta 2752, Santa Fe Capital, Argentina</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL (Superpuesto suavemente al header) -->
+        <main class="w-full px-4 -mt-12 relative z-20 space-y-3.5 flex-1">
+
+            <!-- TARJETA 1: Acciones Principales (Guardar Contacto, Llamar, WhatsApp, Redes y Reseña) -->
+            <section class="glass-card rounded-3xl p-4 shadow-xl shadow-slate-900/10 border border-slate-200/80 space-y-3">
+                <!-- Botón Principal: Guardar Contacto (vCard) -->
+                <button onclick="downloadVCard()" class="w-full bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 active:scale-[0.98] text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-sky-600/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                    <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    <span class="text-sm sm:text-base">Agendar Contacto en el Celular</span>
+                </button>
+
+                <!-- Fila Llamar + WhatsApp limpia (sin números visibles) -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a id="btn-call-main" href="tel:+543424530604" class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white py-3.5 px-4 rounded-2xl shadow-md transition-all">
+                        <i data-lucide="phone" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                        <span class="text-sm font-bold tracking-tight">Llamar</span>
+                    </a>
+
+                    <a id="btn-whatsapp-main" href="https://wa.me/5493425097909" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] text-white py-3.5 px-4 rounded-2xl shadow-md shadow-emerald-600/20 transition-all">
+                        <!-- Ícono Oficial WhatsApp -->
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none">
+                            <path fill="#FFFFFF" d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.774-1.776A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8Zm0 23.436a10.59 10.59 0 0 1-5.402-1.48l-.388-.23-4.02 1.054 1.074-3.918-.252-.402a10.576 10.576 0 0 1-1.622-5.66c0-5.864 4.77-10.636 10.636-10.636 2.84 0 5.51 1.108 7.518 3.118a10.566 10.566 0 0 1 3.118 7.518c0 5.866-4.772 10.636-10.662 10.636Zm5.834-7.968c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.72.16-.212.32-.826 1.04-1.012 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.212-.32.32-.532.106-.214.052-.4-.028-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.292.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.212 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.16-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374Z"/>
+                        </svg>
+                        <span class="text-sm font-bold tracking-tight">WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Barra de Accesos Directos con Íconos Oficiales: Google Maps, Instagram, Facebook -->
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <a id="quick-map" href="https://www.google.com/maps/search/?api=1&query=Primera+Junta+2752+Santa+Fe+Capital+Argentina" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-slate-50 hover:bg-red-50/70 active:scale-[0.97] border border-slate-200/80 transition-all group">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center shadow-sm">
+                            <!-- Símbolo Oficial Rojo y Blanco de Google Maps -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Z" fill="#EA4335"/>
+                                <circle cx="12" cy="9" r="2.7" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-700">Cómo llegar</span>
+                    </a>
+
+                    <a id="social-instagram" href="https://www.instagram.com/arvexsantafe/" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-slate-50 hover:bg-pink-50/70 active:scale-[0.97] border border-slate-200/80 transition-all group">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm overflow-hidden">
+                            <!-- Ícono Oficial Instagram -->
+                            <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                                <defs>
+                                    <radialGradient id="ig-grad" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="#fd5"/>
+                                        <stop offset="0.328" stop-color="#ff543f"/>
+                                        <stop offset="0.348" stop-color="#fc5245"/>
+                                        <stop offset="0.504" stop-color="#e64771"/>
+                                        <stop offset="0.643" stop-color="#d53e91"/>
+                                        <stop offset="0.761" stop-color="#cc39a4"/>
+                                        <stop offset="0.841" stop-color="#c837ab"/>
+                                    </radialGradient>
+                                    <radialGradient id="ig-grad-2" cx="11.786" cy="5.54" r="29.813" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="#4168c9"/>
+                                        <stop offset="0.999" stop-color="#4168c9" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                <rect width="48" height="48" rx="12" fill="url(#ig-grad)"/>
+                                <rect width="48" height="48" rx="12" fill="url(#ig-grad-2)"/>
+                                <path d="M24 14.2c3.2 0 3.58.01 4.84.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.26.07 1.64.07 4.84s-.01 3.58-.07 4.84c-.05 1.17-.25 1.8-.41 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.36-2.22.41-1.26.06-1.64.07-4.84.07s-3.58-.01-4.84-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22-.06-1.26-.07-1.64-.07-4.84s.01-3.58.07-4.84c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.26-.06 1.64-.07 4.84-.07ZM24 12c-3.26 0-3.67.01-4.95.07-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.12 1.38a5.88 5.88 0 0 0-1.38 2.12c-.3.76-.5 1.63-.56 2.91C12.01 20.33 12 20.74 12 24s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.12-1.38 5.88 5.88 0 0 0 1.38-2.12c.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.12 5.88 5.88 0 0 0-2.12-1.38c-.76-.3-1.63-.5-2.91-.56C27.67 12.01 27.26 12 24 12Z" fill="#FFFFFF"/>
+                                <path d="M24 17.84A6.16 6.16 0 1 0 30.16 24 6.16 6.16 0 0 0 24 17.84Zm0 10.16A4 4 0 1 1 28 24a4 4 0 0 1-4 4Z" fill="#FFFFFF"/>
+                                <circle cx="30.41" cy="17.59" r="1.44" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-700">Instagram</span>
+                    </a>
+
+                    <a id="social-facebook" href="https://www.facebook.com/arvextecnologiaycomputacion/?locale=es_LA" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-slate-50 hover:bg-blue-50/70 active:scale-[0.97] border border-slate-200/80 transition-all group">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center shadow-sm overflow-hidden">
+                            <!-- Ícono Oficial Facebook -->
+                            <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+                                <path d="M33.34 30.94 34.4 24h-6.66v-4.5c0-1.9.93-3.75 3.91-3.75h3.03v-5.91S31.93 9.37 29.3 9.37c-5.49 0-9.08 3.33-9.08 9.35V24h-6.1v6.94h6.1V47.7c1.22.19 2.48.3 3.78.3s2.56-.11 3.78-.3V30.94h5.56Z" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-700">Facebook</span>
+                    </a>
+                </div>
+
+                <!-- Botón Destacado: Reseña en Google -->
+                <a id="btn-google-review" href="https://www.google.com/search?q=Arvex+Tecnologia+y+Computacion+Santa+Fe+opiniones" target="_blank" rel="noopener" class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 hover:from-amber-100 hover:to-yellow-100 active:scale-[0.99] border border-amber-300/80 shadow-sm transition-all group">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-white border border-amber-200 flex items-center justify-center shadow-xs shrink-0">
+                            <!-- Ícono Google G multicolor -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-xs font-extrabold text-slate-900">Dejanos tu reseña en Google</p>
+                            <div class="flex items-center gap-0.5 text-amber-500 mt-0.5">
+                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i>
+                                <span class="text-[10px] font-semibold text-slate-500 ml-1">Tu opinión nos ayuda</span>
+                            </div>
+                        </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-amber-700 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
+                </a>
+            </section>
+
+            <!-- TARJETA 2: Horarios de Atención (Horario Corrido) -->
+            <section class="bg-white rounded-3xl p-5 shadow-md shadow-slate-900/5 border border-slate-200/80">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                        </div>
+                        <h2 class="text-base font-bold text-slate-900">Horarios de Atención</h2>
+                    </div>
+                    <span class="text-[11px] font-medium text-slate-400">Santa Fe (GMT-3)</span>
+                </div>
+
+                <div class="divide-y divide-slate-100 text-xs sm:text-sm">
+                    <div id="row-weekdays" class="py-2.5 flex items-center justify-between">
+                        <span class="font-semibold text-slate-700">Lunes a Viernes</span>
+                        <span class="font-bold text-slate-900 bg-sky-50 text-sky-800 px-2.5 py-1 rounded-lg border border-sky-100">09:00 a 18:00 hs</span>
+                    </div>
+                    <div id="row-weekend" class="py-2.5 flex items-center justify-between">
+                        <span class="font-medium text-slate-500">Sábados y Domingos</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-100">Cerrado</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TARJETA 3: Servicios Destacados -->
+            <section class="bg-white rounded-3xl p-5 shadow-md shadow-slate-900/5 border border-slate-200/80">
+                <div class="flex items-center gap-2 mb-3.5">
+                    <div class="w-7 h-7 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                    </div>
+                    <h2 class="text-base font-bold text-slate-900">Nuestros Servicios</h2>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2.5">
+                    <!-- Servicio 1 -->
+                    <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-white text-sky-600 shadow-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="laptop" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">Hardware, Notebooks y Periféricos</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Venta de equipos armados a medida, componentes, insumos y accesorios.</p>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 2: Venta de Insumos -->
+                    <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-white text-sky-600 shadow-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">Venta de Insumos</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Originales, Alternativos, Recarga de Cartuchos de Tinta y Tóner.</p>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 3: Servicio Técnico Especializado -->
+                    <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-white text-sky-600 shadow-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">Servicio Técnico Especializado</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Reparación y Mantenimiento de Impresoras Chorro de Tinta y Láser, PC y notebooks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 4 -->
+                    <div class="flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50/90 border border-slate-100">
+                        <div class="w-9 h-9 rounded-xl bg-white text-sky-600 shadow-xs flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="wifi" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">Redes y Soporte para Empresas</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Conectividad Wi-Fi, cableado estructurado, servidores y abonos de asistencia técnica.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- PIE DE PÁGINA DISCRETO Y BOTÓN GENERADOR QR -->
+        <footer class="w-full px-4 mt-6 text-center space-y-3 shrink-0">
+            <p class="text-[11px] text-slate-400">
+                &copy; <span id="current-year"></span> Arvex Tecnología y Computación &bull; Primera Junta 2752, Santa Fe.
+            </p>
+            
+            <div>
+                <button onclick="openConfigModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-600 border border-slate-300 shadow-xs text-[11px] font-semibold transition-all cursor-pointer">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5 text-sky-600"></i>
+                    <span>Generar Código QR / Editar enlace de Reseña</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Acción completada</span>
+    </div>
+
+    <!-- MODAL DE PERSONALIZACIÓN Y GENERADOR DE QR -->
+    <div id="config-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="qr-code" class="w-5 h-5 text-sky-400"></i>
+                    <h3 class="font-bold text-sm">Generador QR y Enlaces de Arvex</h3>
+                </div>
+                <button onclick="closeConfigModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto text-sm">
+                <p class="text-xs bg-sky-50 text-sky-800 p-3 rounded-xl border border-sky-100 leading-relaxed">
+                    Pegá la URL donde vas a alojar esta página para generar el QR, o personalizá el enlace directo de <strong>Reseñas de Google</strong> (ej. tu link corto <code>g.page/r/...</code>).
+                </p>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL donde alojarás esta página (destino del QR)</label>
+                    <input type="url" id="input-qr-url" placeholder="https://arvex.com.ar/qr" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Enlace Directo Reseña de Google</label>
+                    <input type="url" id="input-review-url" value="https://www.google.com/search?q=Arvex+Tecnologia+y+Computacion+Santa+Fe+opiniones" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none text-xs">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Teléfono Fijo</label>
+                        <input type="text" id="input-landline" value="453-0604" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp</label>
+                        <input type="text" id="input-whatsapp" value="+54 9 342 5097909" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none text-xs">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Domicilio</label>
+                    <input type="text" id="input-address" value="Primera Junta 2752, Santa Fe Capital, Argentina" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 outline-none text-xs">
+                </div>
+
+                <!-- Vista Previa del Código QR Generado -->
+                <div class="pt-3 border-t border-slate-100 flex flex-col items-center">
+                    <span class="text-xs font-bold text-slate-700 mb-2">Código QR Listo para Imprimir</span>
+                    <div id="qrcode-container" class="p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-inner"></div>
+                    <button onclick="downloadQRImage()" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar Imagen QR (.PNG)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-5 py-3.5 flex items-center justify-between gap-2.5 border-t border-slate-200">
+                <button onclick="exportUpdatedHTML()" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition-colors cursor-pointer" title="Descarga el archivo HTML con tus enlaces guardados">
+                    <i data-lucide="file-code" class="w-4 h-4"></i>
+                    <span>Exportar HTML</span>
+                </button>
+                <button onclick="applyConfig()" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs shadow-md transition-colors cursor-pointer">
+                    Aplicar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado centralizado con los datos oficiales de Arvex Tecnología y Computación
+        const businessData = {
+            name: "Arvex Tecnología y Computación",
+            tagline: "Soluciones Informáticas, Hardware y Servicio Técnico",
+            landlineDisplay: "453-0604",
+            landlineTel: "+543424530604",
+            whatsappDisplay: "+54 9 342 5097909",
+            whatsappNumber: "5493425097909",
+            address: "Primera Junta 2752, Santa Fe Capital, Argentina",
+            instagram: "https://www.instagram.com/arvexsantafe/",
+            facebook: "https://www.facebook.com/arvextecnologiaycomputacion/?locale=es_LA",
+            googleReviewUrl: "https://www.google.com/search?q=Arvex+Tecnologia+y+Computacion+Santa+Fe+opiniones",
+            qrTargetUrl: window.location.href.startsWith('http') ? window.location.href : "https://www.instagram.com/arvexsantafe/"
+        };
+
+        // Inicializar iconos y estado al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            updateBusinessStatus();
+            syncUIWithData();
+            
+            // Actualizar estado abierto/cerrado cada minuto
+            setInterval(updateBusinessStatus, 60000);
+        });
+
+        // Verifica si el local está abierto según horario corrido Lunes a Viernes 09:00 a 18:00 (GMT-3)
+        function updateBusinessStatus() {
+            const now = new Date();
+            // Convertir a hora de Argentina (America/Argentina/Buenos_Aires / UTC-3)
+            const argFormatter = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Argentina/Buenos_Aires',
+                weekday: 'short',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: false
+            });
+            const parts = argFormatter.formatToParts(now);
+            const weekdayStr = parts.find(p => p.type === 'weekday').value;
+            const hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
+            const minute = parseInt(parts.find(p => p.type === 'minute').value, 10);
+            const totalMinutes = (hour === 24 ? 0 : hour) * 60 + minute;
+
+            const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(weekdayStr);
+            // 09:00 = 540 min, 18:00 = 1080 min
+            const isOpen = isWeekday && totalMinutes >= 540 && totalMinutes < 1080;
+
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+
+            if (isOpen) {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot";
+                text.textContent = "Abierto ahora • Hasta las 18:00 hs";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-rose-400";
+                text.textContent = "Cerrado ahora • Lun a Vie 09:00 a 18:00";
+            }
+        }
+
+        // Sincroniza los enlaces y textos de la interfaz con el objeto businessData
+        function syncUIWithData() {
+            const cleanWa = businessData.whatsappDisplay.replace(/[^0-9]/g, '');
+            const cleanLandline = businessData.landlineDisplay.replace(/[^0-9]/g, '');
+            const fullLandline = cleanLandline.length <= 7 ? `+54342${cleanLandline}` : `+${cleanLandline}`;
+
+            const waMessage = encodeURIComponent("Hola Arvex Tecnología y Computación, me comunico desde su código QR para hacer una consulta.");
+            const waUrl = `https://wa.me/${cleanWa}?text=${waMessage}`;
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessData.address)}`;
+
+            const displayAddress = document.getElementById('display-address');
+            if (displayAddress) displayAddress.textContent = businessData.address;
+
+            const btnCall = document.getElementById('btn-call-main');
+            if (btnCall) btnCall.href = `tel:${fullLandline}`;
+
+            const btnWhatsapp = document.getElementById('btn-whatsapp-main');
+            if (btnWhatsapp) btnWhatsapp.href = waUrl;
+
+            const quickMap = document.getElementById('quick-map');
+            if (quickMap) quickMap.href = mapsUrl;
+
+            const headerAddressLink = document.getElementById('header-address-link');
+            if (headerAddressLink) headerAddressLink.href = mapsUrl;
+
+            const socialInstagram = document.getElementById('social-instagram');
+            if (socialInstagram) socialInstagram.href = businessData.instagram;
+
+            const socialFacebook = document.getElementById('social-facebook');
+            if (socialFacebook) socialFacebook.href = businessData.facebook;
+
+            const btnGoogleReview = document.getElementById('btn-google-review');
+            if (btnGoogleReview) btnGoogleReview.href = businessData.googleReviewUrl;
+        }
+
+        // Genera y descarga un archivo .vcf (vCard 3.0) válido para agendar en Android/iOS
+        function downloadVCard() {
+            const cleanWa = businessData.whatsappDisplay.replace(/[^0-9+]/g, '');
+            const cleanLandline = businessData.landlineDisplay.replace(/[^0-9]/g, '');
+            const fullLandline = cleanLandline.length <= 7 ? `+54342${cleanLandline}` : `+${cleanLandline}`;
+
+            const vcard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Computacion;Arvex;Tecnologia y;;',
+                `FN:${businessData.name}`,
+                `ORG:${businessData.name}`,
+                `TITLE:${businessData.tagline}`,
+                `TEL;TYPE=WORK,VOICE:${fullLandline}`,
+                `TEL;TYPE=CELL,WHATSAPP:${cleanWa}`,
+                `ADR;TYPE=WORK:;;Primera Junta 2752;Santa Fe;Santa Fe;3000;Argentina`,
+                `URL;TYPE=Instagram:${businessData.instagram}`,
+                `URL;TYPE=Facebook:${businessData.facebook}`,
+                'NOTE:Horarios: Lunes a Viernes de 09:00 a 18:00 hs.',
+                'END:VCARD'
+            ].join('\r\n');
+
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Arvex_Tecnologia_y_Computacion.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Contacto descargado. Abrilo para guardar en tu agenda.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Funciones del Modal de Configuración y QR
+        let qrInstance = null;
+
+        function openConfigModal() {
+            document.getElementById('input-qr-url').value = businessData.qrTargetUrl;
+            document.getElementById('input-review-url').value = businessData.googleReviewUrl;
+            document.getElementById('input-landline').value = businessData.landlineDisplay;
+            document.getElementById('input-whatsapp').value = businessData.whatsappDisplay;
+            document.getElementById('input-address').value = businessData.address;
+
+            const modal = document.getElementById('config-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderQRCode(businessData.qrTargetUrl);
+        }
+
+        function closeConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderQRCode(url) {
+            const container = document.getElementById('qrcode-container');
+            container.innerHTML = '';
+            qrInstance = new QRCode(container, {
+                text: url || "https://www.instagram.com/arvexsantafe/",
+                width: 160,
+                height: 160,
+                colorDark: "#0f172a",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function applyConfig() {
+            businessData.qrTargetUrl = document.getElementById('input-qr-url').value.trim() || businessData.qrTargetUrl;
+            businessData.googleReviewUrl = document.getElementById('input-review-url').value.trim() || businessData.googleReviewUrl;
+            businessData.landlineDisplay = document.getElementById('input-landline').value.trim() || "453-0604";
+            businessData.whatsappDisplay = document.getElementById('input-whatsapp').value.trim() || "+54 9 342 5097909";
+            businessData.address = document.getElementById('input-address').value.trim() || "Primera Junta 2752, Santa Fe Capital, Argentina";
+
+            syncUIWithData();
+            renderQRCode(businessData.qrTargetUrl);
+            showToast('Cambios aplicados y QR actualizado');
+        }
+
+        function downloadQRImage() {
+            const canvas = document.querySelector('#qrcode-container canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = 'QR_Arvex_Tecnologia_Santa_Fe.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Imagen QR descargada');
+        }
+
+        // Exporta el HTML completo con los datos personalizados ya embebidos
+        function exportUpdatedHTML() {
+            applyConfig();
+            closeConfigModal();
+            
+            let htmlContent = document.documentElement.outerHTML;
+            htmlContent = htmlContent.replace(
+                /landlineDisplay: ".*?"/,
+                `landlineDisplay: "${businessData.landlineDisplay}"`
+            ).replace(
+                /whatsappDisplay: ".*?"/,
+                `whatsappDisplay: "${businessData.whatsappDisplay}"`
+            ).replace(
+                /address: ".*?"/,
+                `address: "${businessData.address}"`
+            ).replace(
+                /googleReviewUrl: ".*?"/,
+                `googleReviewUrl: "${businessData.googleReviewUrl}"`
+            );
+
+            const blob = new Blob(['<!DOCTYPE html>\n' + htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Archivo index.html exportado listo para subir');
+        }
+    </script>
+</body>
+</html>
